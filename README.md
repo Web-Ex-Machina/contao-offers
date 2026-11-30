@@ -1,20 +1,28 @@
-Extension "Job Offers" for Contao Open Source CMS
+Extension "Offers" for Contao Open Source CMS
 ======================
 
 Functionnalities
 -------------------
- * Display job offers as list on frontend and allow users to apply for them
+ * Display offers as list on frontend and allow users to answer to them
 
 System requirements
 -------------------
 
- * Contao 4.* (Manager Edition)
+ * PHP 8.4+
+ * Contao 5.7+ (Managed Edition)
+ * terminal42/notification_center 2.x
 
 
 Installation
 ------------
 
-Clone the extension from Packagist (Contao 4 - Manager Edition) or directly from Composer
+Install the extension with the Contao Manager or with Composer:
+
+```bash
+composer require webexmachina/contao-offers
+```
+
+Then update the database (Contao Manager or `vendor/bin/contao-console contao:migrate`).
 
 Documentation
 -------------
