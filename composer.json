@@ -25,10 +25,10 @@
         "terminal42/dcawizard": "^5.0",
         "terminal42/notification_center": "^2.7",
         "webexmachina/contao-utils": "^2.0",
-        "webexmachina/contao-personal-data-manager": "^1.3"
+        "webexmachina/contao-personal-data-manager": "^2.0"
     },
     "suggest": {
-        "webexmachina/contao-form-data-manager": "Adds personal data manager links to form storages"
+        "webexmachina/contao-form-data-manager": "^2.0 - Adds personal data manager links to the form storages"
     },
     "autoload":{
         "psr-4": {

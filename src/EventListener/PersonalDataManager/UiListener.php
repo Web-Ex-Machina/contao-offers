@@ -14,13 +14,11 @@ namespace WEM\OffersBundle\EventListener\PersonalDataManager;
 use Contao\Config;
 use Contao\CoreBundle\Csrf\ContaoCsrfTokenManager;
 use Contao\Date;
-use Contao\File;
 use Contao\FilesModel;
 use Contao\Model;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use WEM\OffersBundle\Classes\FileUtil;
 use WEM\OffersBundle\Model\Application;
 use WEM\OffersBundle\Model\Offer;
 use WEM\PersonalDataManagerBundle\Model\PersonalData;
@@ -78,7 +76,7 @@ class UiListener
         return $buttons;
     }
 
-    public function renderSingleItemBodyOriginalModelSingle(int $pid, string $ptable, string $email, string $field, $value, array $personalDatas, Model $originalModel, string $buffer): string
+    public function renderSingleItemBodyOriginalModelSingle(int $pid, string $ptable, string $email, string $field, mixed $value, array $personalDatas, Model $originalModel, string $buffer): string
     {
         if ($ptable === Application::getTable()) {
             switch ($field) {
@@ -92,7 +90,7 @@ class UiListener
         return $buffer;
     }
 
-    public function renderSingleItemBodyOriginalModelSingleFieldValue(int $pid, string $ptable, string $email, string $field, string $value, array $personalDatas, Model $originalModel, string $buffer): string
+    public function renderSingleItemBodyOriginalModelSingleFieldValue(int $pid, string $ptable, string $email, string $field, mixed $value, array $personalDatas, Model $originalModel, string $buffer): string
     {
         if ($ptable === Application::getTable()) {
             switch ($field) {
@@ -168,30 +166,5 @@ class UiListener
         }
 
         return $buffer;
-    }
-
-    public function buildSingleItemBodyPersonalDataSingleButtons(int $pid, string $ptable, string $email, PersonalData $personalData, array $personalDatas, Model $originalModel, ?File $file, array $buttons): array
-    {
-        if ($file instanceof File) {
-            if (FileUtil::isDisplayableInBrowser($file) && ! \array_key_exists('show', $buttons)) {
-                $buttons['show'] = sprintf(
-                    '<br /><a href="%s" class="pdm-button pdm-button_show_file pdm-item__personal_data_single__button_show_file" target="_blank" data-path="%s">%s</a>',
-                    $this->personalDataManagerUi->getUrl(),
-                    $file->path,
-                    $this->translator->trans('WEM.OFFERS.PDMUI.buttonShowFile', [], 'contao_default')
-                );
-            }
-
-            if (! \array_key_exists('download', $buttons)) {
-                $buttons['download'] = sprintf(
-                    '<br /><a href="%s" class="pdm-button pdm-button_download_file pdm-item__personal_data_single__button_download_file" target="_blank" data-path="%s">%s</a>',
-                    $this->personalDataManagerUi->getUrl(),
-                    $file->path,
-                    $this->translator->trans('WEM.OFFERS.PDMUI.buttonDownloadFile', [], 'contao_default')
-                );
-            }
-        }
-
-        return $buttons;
     }
 }

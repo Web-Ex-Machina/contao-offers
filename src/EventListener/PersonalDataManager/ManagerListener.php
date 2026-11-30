@@ -18,9 +18,9 @@ use WEM\OffersBundle\Model\Application;
 class ManagerListener
 {
     /**
-     * Table of the optional webexmachina/contao-form-data-manager bundle.
+     * Table of the optional webexmachina/contao-form-data-manager bundle (2.x).
      */
-    public const FORM_STORAGE_TABLE = 'tl_sm_form_storage';
+    public const FORM_STORAGE_TABLE = 'tl_wem_form_storage';
 
     public function __construct(
         private readonly ContaoCsrfTokenManager $csrfTokenManager,

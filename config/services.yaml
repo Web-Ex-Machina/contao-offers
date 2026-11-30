@@ -6,7 +6,7 @@ services:
 
   WEM\OffersBundle\:
     resource: ../src/
-    exclude: ../src/{ContaoManager,DependencyInjection,Model,Dca,Classes,OffersBundle.php}
+    exclude: ../src/{ContaoManager,DependencyInjection,Model,Dca,OffersBundle.php}
 
   # Kept for backward compatibility with code calling the former service id
   wem.offers.send_alert:

@@ -5,7 +5,8 @@ Extension "Offers" for Contao Open Source CMS
 - BREAKING : Contao 5.7+ and PHP 8.4+ are now required, Contao 4.13 support is dropped
 - BREAKING : terminal42/notification_center 2.x is required (notification types keep their names, check the notifications after the upgrade)
 - BREAKING : the bundle resources moved to the root `config/`, `contao/` and `public/` folders
-- BREAKING : `webexmachina/contao-form-data-manager` is now an optional dependency
+- BREAKING : `webexmachina/contao-personal-data-manager` 2.x is required
+- BREAKING : `webexmachina/contao-form-data-manager` is now an optional dependency (2.x, its `tl_wem_form_storage` table is linked from the personal data manager)
 - UPDATED : frontend modules are now fragment controllers (`AsFrontendModule`), module types are unchanged
 - BREAKING : the `WEMOFFERSUPDATEALERTCONDITION` hook now receives the `ModuleModel` as second argument instead of the module instance
 - BREAKING : templates are now Twig templates (`frontend_module/offers*`, `offer/default`, `offer/details`, `offer/apply`, `offer_alert/default`). Customized `.html5` templates in the website keep working, a migration only switches the modules and feeds still using the bundle's default templates

@@ -40,7 +40,6 @@ $GLOBALS['WEM_HOOKS']['buildSingleItemButtons'][] = [UiListener::class, 'buildSi
 $GLOBALS['WEM_HOOKS']['renderSingleItemBodyOriginalModelSingle'][] = [UiListener::class, 'renderSingleItemBodyOriginalModelSingle'];
 $GLOBALS['WEM_HOOKS']['renderSingleItemBodyOriginalModelSingleFieldValue'][] = [UiListener::class, 'renderSingleItemBodyOriginalModelSingleFieldValue'];
 $GLOBALS['WEM_HOOKS']['renderSingleItemBodyPersonalDataSingle'][] = [UiListener::class, 'renderSingleItemBodyPersonalDataSingle'];
-$GLOBALS['WEM_HOOKS']['buildSingleItemBodyPersonalDataSingleButtons'][] = [UiListener::class, 'buildSingleItemBodyPersonalDataSingleButtons'];
 $GLOBALS['WEM_HOOKS']['renderSingleItemBodyPersonalDataSingleFieldLabel'][] = [UiListener::class, 'renderSingleItemBodyPersonalDataSingleFieldLabel'];
 $GLOBALS['WEM_HOOKS']['renderSingleItemBodyPersonalDataSingleFieldValue'][] = [UiListener::class, 'renderSingleItemBodyPersonalDataSingleFieldValue'];
 $GLOBALS['WEM_HOOKS']['getHrefByPidAndPtableAndEmail'][] = [ManagerListener::class, 'getHrefByPidAndPtableAndEmail'];
