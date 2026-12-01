@@ -10,11 +10,12 @@ declare(strict_types=1);
  */
 
 use Contao\DataContainer;
+use Contao\DC_Table;
 
 $GLOBALS['TL_DCA']['tl_wem_offer_feed_attribute'] = [
     // Config
     'config' => [
-        'dataContainer' => 'Table',
+        'dataContainer' => DC_Table::class,
         'ptable' => 'tl_wem_offer_feed',
         'switchToEdit' => true,
         'enableVersioning' => true,

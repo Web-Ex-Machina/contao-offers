@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 use Contao\BackendUser;
 use Contao\DataContainer;
+use Contao\DC_Table;
 use Contao\System;
 
 System::loadLanguageFile('tl_content');
@@ -18,7 +19,7 @@ System::loadLanguageFile('tl_content');
 $GLOBALS['TL_DCA']['tl_wem_offer'] = [
     // Config
     'config' => [
-        'dataContainer' => 'Table',
+        'dataContainer' => DC_Table::class,
         'ptable' => 'tl_wem_offer_feed',
         'ctable' => ['tl_content', 'tl_wem_offer_application'],
         'switchToEdit' => true,
